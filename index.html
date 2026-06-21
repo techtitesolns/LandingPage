@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techtite Solutions — Solar O&M inspection reporting</title>
+  <meta name="description" content="Techtite Solutions turns solar O&M field inspection data into structured, client-ready reports — built for small operations and maintenance teams.">
+  <meta name="theme-color" content="#2d3741">
+
+  <!-- Update the domain below once your custom domain is live -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://techtitesolutions.com/">
+  <meta property="og:title" content="Techtite Solutions — Solar O&M inspection reporting">
+  <meta property="og:description" content="From field capture to client-ready report, automatically. Built for small solar O&M teams.">
+  <meta property="og:image" content="https://techtitesolutions.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Techtite Solutions — Solar O&M inspection reporting">
+  <meta name="twitter:description" content="From field capture to client-ready report, automatically. Built for small solar O&M teams.">
+  <meta name="twitter:image" content="https://techtitesolutions.com/og-image.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --slate:#2d3741;        /* brand dark */
+    --slate-deep:#222b33;   /* footer */
+    --ink:#1e2730;          /* body text / headings on light */
+    --ink-soft:#36434e;
+    --paper:#f5f6f3;
+    --card:#ffffff;
+    --steel:#647480;
+    --line:#e2e5df;
+    --line-soft:#eef0ea;
+    --solar:#e8992a;
+    --solar-deep:#bd771a;
+    --panel:#2c3742;
+    --on-dark:#c9d2d8;
+    --on-dark-soft:#8a98a3;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-0.02em;color:var(--ink);}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:0.72rem;font-weight:500;
+    letter-spacing:0.16em;text-transform:uppercase;color:var(--solar-deep);
+    display:block;margin-bottom:18px;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  /* Crystal mark */
+  .crystal{height:34px;width:auto;flex:0 0 auto;color:var(--ink);}
+
+  /* Brand lockup */
+  .brand{display:flex;align-items:center;gap:12px;}
+  .wordmark{display:flex;flex-direction:column;line-height:1;}
+  .wordmark .name{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:1.32rem;letter-spacing:0.1em;color:var(--ink);}
+  .wordmark .sub{font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:0.6rem;letter-spacing:0.34em;color:var(--steel);margin-top:2px;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:0.96rem;
+    padding:13px 22px;border-radius:8px;border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease,background .15s ease,box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--slate);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(45,55,65,.6);}
+  .btn-solar{background:var(--solar);color:var(--ink);}
+  .btn-solar:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(189,119,26,.6);}
+  .btn-light{background:#fff;color:var(--slate);}
+  .btn-light:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.4);}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);padding:9px 16px;font-size:0.9rem;}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  :focus-visible{outline:2px solid var(--solar-deep);outline-offset:3px;border-radius:4px;}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(245,246,243,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .nav-inner .crystal{height:38px;}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:0.92rem;color:var(--ink-soft);transition:color .15s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .menu-links{display:flex;align-items:center;gap:30px;}
+
+  /* Hero */
+  .hero{padding:84px 0 64px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(2.4rem,4.6vw,3.5rem);font-weight:600;}
+  .hero h1 .amber{color:var(--solar-deep);}
+  .hero p.lede{font-size:1.18rem;color:var(--ink-soft);margin:24px 0 32px;max-width:36ch;}
+  .hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .hero-note{font-family:"IBM Plex Mono",monospace;font-size:0.78rem;color:var(--steel);}
+
+  /* Signature graphic */
+  .sig{position:relative;}
+  .sig-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 50px -32px rgba(30,39,48,.4);}
+  .capture{padding:18px;}
+  .capture-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--steel);}
+  .live{display:inline-flex;align-items:center;gap:6px;color:var(--solar-deep);}
+  .live .dot{width:7px;height:7px;border-radius:50%;background:var(--solar);}
+  .panel-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:var(--panel);padding:10px;border-radius:9px;}
+  .cell{aspect-ratio:1/1.5;background:linear-gradient(150deg,#3a4751,#283139);border-radius:2px;border:1px solid rgba(255,255,255,.07);}
+  .cell.hot{background:linear-gradient(150deg,#f0a93f,#d97f1f);position:relative;box-shadow:0 0 0 2px rgba(255,255,255,.5);}
+  .cell.hot::after{content:"";position:absolute;inset:-6px;border:1.5px solid var(--solar);border-radius:6px;}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:0.74rem;}
+  .readout .k{color:var(--steel);}
+  .readout .v{color:var(--ink);text-align:right;}
+
+  .flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;font-family:"IBM Plex Mono",monospace;font-size:0.7rem;color:var(--steel);text-transform:uppercase;letter-spacing:0.1em;}
+  .flow .bar{height:1px;flex:1;background:var(--line);}
+  .flow .arrow{color:var(--solar-deep);font-size:0.95rem;}
+
+  .report{padding:18px;}
+  .report-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding-bottom:12px;margin-bottom:14px;}
+  .report-title{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:0.98rem;}
+  .badge{font-family:"IBM Plex Mono",monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;background:#eaf4ec;color:#2f7d4f;padding:4px 9px;border-radius:20px;}
+  .skel{height:9px;border-radius:4px;background:var(--line-soft);margin:9px 0;}
+  .skel.s1{width:92%;}.skel.s2{width:74%;}.skel.s3{width:84%;}
+  .report-row{display:flex;gap:12px;align-items:flex-start;}
+  .report-thumb{width:74px;height:54px;flex:0 0 auto;border-radius:6px;background:linear-gradient(150deg,#3a4751,#283139);border:1px solid var(--line);}
+  .report-thumb .pin{width:10px;height:10px;border-radius:50%;background:var(--solar);margin:8px 0 0 46px;box-shadow:0 0 0 3px rgba(232,153,42,.3);}
+
+  /* Sections */
+  section{padding:78px 0;}
+  .section-head{max-width:46ch;margin-bottom:46px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);}
+  .section-head p{color:var(--steel);margin-top:14px;font-size:1.06rem;}
+
+  /* Problem */
+  .problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .problem-cell{background:var(--paper);padding:30px 28px;}
+  .problem-cell h3{font-size:1.12rem;margin-bottom:10px;font-weight:600;}
+  .problem-cell p{color:var(--steel);font-size:0.98rem;}
+  .problem-cell .num{font-family:"IBM Plex Mono",monospace;font-size:0.72rem;color:var(--solar-deep);letter-spacing:0.1em;display:block;margin-bottom:14px;}
+
+  /* How it works — dark moment */
+  .how{background:var(--slate);color:var(--on-dark);}
+  .how h2{color:#fff;}
+  .how .eyebrow{color:var(--solar);}
+  .how .section-head p{color:var(--on-dark-soft);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .step{border-top:2px solid var(--solar);padding-top:22px;}
+  .step .step-n{font-family:"IBM Plex Mono",monospace;font-size:0.78rem;color:var(--solar);letter-spacing:0.14em;}
+  .step h3{color:#fff;font-size:1.25rem;margin:14px 0 10px;}
+  .step p{color:var(--on-dark-soft);font-size:0.98rem;}
+
+  /* Who it's for */
+  .audience{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .aud-card{border:1px solid var(--line);border-radius:12px;padding:26px 22px;background:var(--card);transition:transform .15s,border-color .15s;}
+  .aud-card:hover{transform:translateY(-3px);border-color:var(--solar);}
+  .aud-card .ic{width:30px;height:30px;color:var(--solar-deep);margin-bottom:16px;}
+  .aud-card h3{font-size:1.04rem;margin-bottom:8px;font-weight:600;}
+  .aud-card p{color:var(--steel);font-size:0.92rem;}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .about-copy p{color:var(--ink-soft);font-size:1.08rem;margin-top:18px;}
+  .founders{display:flex;flex-direction:column;gap:16px;}
+  .founder{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
+  .avatar{width:46px;height:46px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:1.2rem;color:#fff;background:var(--slate);}
+  .founder .f-name{font-family:"Space Grotesk",sans-serif;font-weight:600;}
+  .founder .f-role{font-family:"IBM Plex Mono",monospace;font-size:0.74rem;color:var(--steel);letter-spacing:0.06em;}
+
+  /* Contact */
+  .contact{background:var(--slate);color:var(--on-dark);position:relative;overflow:hidden;}
+  .contact .wrap{position:relative;z-index:2;}
+  .contact-watermark{position:absolute;right:-40px;top:50%;transform:translateY(-50%);height:420px;color:#fff;opacity:0.05;z-index:1;pointer-events:none;}
+  .contact h2{color:#fff;}
+  .contact .eyebrow{color:var(--solar);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .contact-left p{color:var(--on-dark-soft);font-size:1.08rem;margin-top:18px;max-width:42ch;}
+  .contact-email{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-family:"IBM Plex Mono",monospace;font-size:0.95rem;color:#fff;border-bottom:1px solid var(--solar);padding-bottom:4px;}
+  .form{display:grid;gap:14px;}
+  .field label{display:block;font-family:"IBM Plex Mono",monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--on-dark-soft);margin-bottom:7px;}
+  .field input,.field textarea{width:100%;background:#1f2830;border:1px solid #3a4751;border-radius:8px;padding:12px 14px;color:#fff;font-family:"IBM Plex Sans",sans-serif;font-size:0.96rem;}
+  .field input::placeholder,.field textarea::placeholder{color:#6c7e8b;}
+  .field input:focus,.field textarea:focus{border-color:var(--solar);outline:none;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form .btn-solar{justify-content:center;margin-top:4px;}
+  .form-note{font-family:"IBM Plex Mono",monospace;font-size:0.7rem;color:var(--on-dark-soft);text-align:center;}
+
+  /* Footer */
+  footer{background:var(--slate-deep);color:var(--on-dark-soft);padding:40px 0;}
+  .foot-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .foot-top .crystal{height:40px;color:#fff;}
+  .foot-top .wordmark .name{color:#fff;}
+  .foot-top .wordmark .sub{color:var(--on-dark-soft);}
+  .foot-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:0.85rem;padding-top:22px;}
+  .foot-bottom a:hover{color:#fff;}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* Responsive */
+  @media(max-width:900px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px;}
+    .steps{grid-template-columns:1fr;gap:22px;}
+    .audience{grid-template-columns:repeat(2,1fr);}
+    .menu-links{display:none;}
+    .contact-watermark{display:none;}
+  }
+  @media(max-width:560px){
+    body{font-size:16px;}
+    .wrap{padding:0 20px;}
+    .problem-grid{grid-template-columns:1fr;}
+    .audience{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .nav-cta .btn-ghost{display:none;}
+    .hero{padding:54px 0 40px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .btn:hover,.aud-card:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <svg class="crystal" viewBox="107.8 32.4 288.3 407.1" fill="none" aria-label="Techtite Solutions">
+        <g transform="translate(0,500) scale(0.1,-0.1)" fill="currentColor"><path d="M2327 4670 c-16 -5 -43 -20 -62 -34 -31 -24 -690 -683 -769 -770 -78
+-85 -87 -113 -226 -728 -5 -24 -16 -72 -24 -108 -8 -36 -29 -128 -47 -205 -17
+-77 -37 -167 -45 -200 -17 -76 -28 -159 -55 -420 -29 -286 -29 -320 2 -372 21
+-37 303 -293 799 -727 63 -55 117 -103 120 -106 3 -3 72 -64 154 -135 82 -72
+176 -154 209 -183 70 -61 139 -87 198 -73 20 5 113 61 208 127 94 66 262 181
+373 256 110 76 210 151 222 167 11 16 122 149 246 296 278 331 278 331 290
+374 9 34 23 188 37 407 7 115 20 33 -147 884 l-72 365 -116 225 c-64 124 -139
+268 -166 320 -57 110 -87 138 -241 219 -55 30 -131 70 -170 91 -38 21 -144 76
+-235 123 -432 223 -432 223 -483 207z m307 -199 c138 -71 296 -153 351 -183
+55 -29 144 -76 198 -103 53 -27 97 -54 97 -59 0 -5 -48 -120 -106 -257 -100
+-235 -107 -247 -127 -239 -25 10 -444 162 -622 225 -66 24 -134 49 -151 56
+l-31 14 28 175 c35 211 79 458 85 483 3 9 10 17 16 17 6 0 124 -58 262 -129z
+m-376 -83 c-15 -90 -40 -233 -54 -318 l-25 -155 -102 -103 -102 -103 -55 6
+c-30 4 -104 15 -165 25 -60 10 -136 22 -167 25 -32 4 -58 12 -58 18 0 6 80 92
+177 191 325 331 570 576 575 576 3 0 -8 -73 -24 -162z m1146 -421 c170 -323
+235 -451 231 -456 -4 -3 -452 82 -492 94 -12 4 6 58 57 170 10 22 38 87 63
+145 61 142 69 160 76 160 3 0 33 -51 65 -113z m-1034 -157 c63 -23 126 -45
+140 -50 14 -4 63 -23 110 -40 47 -18 158 -57 247 -88 90 -32 163 -60 163 -65
+0 -4 -19 -31 -42 -60 l-43 -54 -130 -6 c-71 -3 -213 -13 -315 -21 -102 -9
+-252 -20 -335 -26 -82 -6 -167 -12 -187 -14 -21 -2 -38 -2 -38 1 0 3 14 57 30
+120 17 62 30 121 30 131 0 9 48 63 107 120 79 75 113 102 128 99 11 -3 72 -23
+135 -47z m-627 -131 c65 -10 131 -19 145 -19 54 0 55 -8 26 -126 -15 -60 -30
+-113 -34 -117 -6 -7 -126 96 -274 235 l-61 57 40 -5 c22 -3 93 -14 158 -25z
+m-103 -139 c211 -194 220 -203 220 -218 0 -8 -51 -222 -114 -476 -63 -253
+-122 -494 -132 -534 -9 -40 -20 -71 -25 -70 -9 3 -215 204 -302 294 l-57 60
+10 49 c5 28 27 127 49 220 21 94 72 317 112 497 73 324 74 327 94 309 11 -9
+76 -68 145 -131z m1715 -39 c77 -16 179 -37 226 -46 l86 -18 28 -141 c15 -77
+31 -157 35 -176 5 -19 23 -109 40 -200 17 -91 35 -183 40 -205 8 -33 22 -110
+55 -295 4 -22 -8 -35 -103 -106 -59 -45 -130 -100 -158 -123 l-51 -41 -31 74
+c-17 41 -41 109 -52 153 -20 75 -111 396 -130 458 -5 17 -18 59 -28 95 -11 36
+-28 97 -40 135 -11 39 -46 156 -77 260 -31 105 -58 196 -61 204 -5 16 17 14
+221 -28z m-210 -218 c37 -126 74 -248 81 -273 65 -225 103 -364 100 -367 -3
+-3 -50 95 -186 392 -48 105 -104 225 -124 268 -20 42 -36 82 -36 88 0 6 15 30
+32 53 47 59 52 65 58 66 3 0 37 -102 75 -227z m-306 44 c-37 -34 -147 -136
+-245 -227 -99 -90 -181 -167 -184 -170 -3 -3 -59 -54 -125 -115 -66 -60 -142
+-131 -170 -156 -27 -25 -72 -66 -100 -90 -27 -24 -52 -46 -55 -49 -29 -32
+-282 -241 -286 -237 -3 3 -1 21 4 39 6 18 63 250 128 515 l118 482 61 5 c33 2
+125 10 205 16 201 14 389 30 495 39 50 5 119 9 155 9 l65 1 -66 -62z m241
+-307 c21 -47 59 -130 85 -185 25 -55 54 -116 62 -135 15 -33 42 -89 179 -377
+30 -65 65 -140 76 -166 l21 -48 -39 -42 c-21 -22 -86 -90 -144 -150 l-105
+-108 -215 51 c-118 28 -253 60 -300 71 -106 25 -729 178 -752 185 -15 5 -15 9
+3 62 27 76 85 269 94 308 6 33 20 47 200 209 55 50 107 97 115 105 30 30 370
+343 545 503 l30 27 53 -112 c30 -62 71 -151 92 -198z m-1528 -851 c-11 -10
+-393 -249 -398 -249 -3 0 -2 21 0 48 3 26 10 90 16 142 25 239 29 279 35 344
+l7 69 174 -174 c95 -95 170 -176 166 -180z m398 209 c-54 -183 -75 -238 -93
+-238 -14 0 -119 25 -181 43 -8 3 279 257 289 257 2 0 -5 -28 -15 -62z m1921
+-228 c-6 -65 -11 -145 -11 -177 0 -61 -8 -103 -19 -103 -3 0 -62 53 -130 118
+l-123 117 73 55 c40 30 104 79 143 108 l71 54 3 -27 c2 -15 -1 -80 -7 -145z
+m-2187 -72 c29 -29 146 -163 262 -298 116 -135 249 -289 295 -343 77 -88 86
+-103 98 -160 12 -60 101 -435 121 -508 6 -20 10 -39 10 -43 0 -10 -31 9 -60
+36 -14 13 -79 70 -145 128 -66 58 -122 107 -125 110 -3 3 -43 39 -90 79 -171
+149 -362 317 -505 446 -44 39 -120 107 -170 151 -49 43 -114 102 -144 130
+l-54 52 84 54 c46 30 116 74 154 98 39 24 97 60 130 81 33 22 66 39 74 39 8 0
+37 -24 65 -52z m366 -52 c497 -122 635 -155 810 -196 96 -22 206 -48 243 -57
+l69 -16 -95 -96 c-51 -53 -109 -113 -128 -134 l-34 -37 -250 -45 c-309 -54
+-299 -53 -316 -35 -56 61 -165 185 -289 330 -123 146 -223 261 -262 304 -39
+43 -47 58 -25 51 6 -2 131 -33 277 -69z m1557 -28 c32 -28 93 -84 135 -123
+l77 -72 -46 -54 c-26 -30 -134 -159 -240 -287 l-194 -232 -57 36 c-31 21 -77
+49 -102 64 -96 57 -201 129 -199 137 2 13 550 583 560 583 5 0 35 -23 66 -52z
+m-745 -595 c-8 -21 -323 -646 -327 -651 -3 -3 -16 36 -35 108 -9 32 -71 291
+-100 418 -7 29 -11 54 -9 56 2 2 105 20 229 41 124 20 227 39 229 41 11 11 20
+2 13 -13z m199 -69 c208 -132 229 -146 229 -153 0 -3 -70 -53 -156 -111 -85
+-58 -212 -145 -282 -194 -259 -181 -275 -191 -267 -164 4 12 17 41 30 63 12
+22 88 172 169 333 81 160 152 292 160 292 7 0 59 -30 117 -66z"/></g>
+      </svg>
+      <div class="wordmark">
+        <span class="name">TECHTITE</span>
+        <span class="sub">SOLUTIONS</span>
+      </div>
+    </div>
+    <nav class="menu-links">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#who">Who it's for</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Contact</a>
+      <a href="#contact" class="btn btn-primary">Book a discovery call</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow">Solar O&amp;M · Field inspection software</span>
+      <h1>From field capture to a <span class="amber">client-ready report</span> — automatically.</h1>
+      <p class="lede">Techtite turns solar inspection data captured on-site into structured, finished reports. Built for small O&amp;M teams still running on spreadsheets and WhatsApp.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Book a discovery call →</a>
+        <span class="hero-note">No retyping. No reformatting.</span>
+      </div>
+    </div>
+
+    <div class="sig reveal in">
+      <div class="sig-card capture">
+        <div class="capture-head">
+          <span class="tag">Field capture · mobile</span>
+          <span class="tag live"><span class="dot"></span>Recording</span>
+        </div>
+        <div class="panel-grid" aria-hidden="true">
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell hot"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        </div>
+        <div class="readout">
+          <span class="k">String</span><span class="v">04-B</span>
+          <span class="k">Fault</span><span class="v">Hotspot · IR 78°C</span>
+          <span class="k">GPS</span><span class="v">-33.918, 18.423</span>
+          <span class="k">Logged</span><span class="v">14:32 · Tech 02</span>
+        </div>
+      </div>
+
+      <div class="flow" aria-hidden="true">
+        <span class="bar"></span><span class="arrow">↓</span><span>auto-generate</span><span class="arrow">↓</span><span class="bar"></span>
+      </div>
+
+      <div class="sig-card report">
+        <div class="report-top">
+          <span class="report-title">Inspection Report — Site 04</span>
+          <span class="badge">Generated</span>
+        </div>
+        <div class="report-row">
+          <div class="report-thumb"><div class="pin"></div></div>
+          <div style="flex:1;">
+            <div class="skel s1"></div><div class="skel s2"></div><div class="skel s3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>Inspection work dies in the gap between the field and the report.</h2>
+      <p>Your crews do solid work on-site. Then it gets lost rebuilding it into something a client can read.</p>
+    </div>
+    <div class="problem-grid reveal">
+      <div class="problem-cell"><span class="num">01</span><h3>Manual re-entry</h3><p>Techs capture findings on paper or in photos, then someone retypes everything into a spreadsheet after hours.</p></div>
+      <div class="problem-cell"><span class="num">02</span><h3>Inconsistent reports</h3><p>Every tech formats differently. Clients get documents that look like they came from three separate companies.</p></div>
+      <div class="problem-cell"><span class="num">03</span><h3>Slow turnaround</h3><p>Days pass between the site visit and a report you can send — and the client is already asking where it is.</p></div>
+      <div class="problem-cell"><span class="num">04</span><h3>Tools that don't fit</h3><p>Spreadsheets and WhatsApp threads were never built for structured field inspections. They're just what's on hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps. No retyping.</h2>
+      <p>The same workflow your team already follows — just structured end to end, so the report builds itself.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="step-n">STEP 01</span><h3>Capture in the field</h3><p>Techs record findings on their phone, online or off. Photos, readings, checklists, and locations — structured as they go.</p></div>
+      <div class="step reveal"><span class="step-n">STEP 02</span><h3>Structured data</h3><p>Everything lands in one consistent, queryable record. No loose files, no version confusion, no end-of-day data entry.</p></div>
+      <div class="step reveal"><span class="step-n">STEP 03</span><h3>Auto-generated report</h3><p>A clean, branded report is built from the data automatically. Review, approve, and send the same day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Built for small solar O&amp;M teams.</h2>
+      <p>If you own report turnaround and you're under about 50 people, this is built for the way you actually work.</p>
+    </div>
+    <div class="audience">
+      <div class="aud-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        <h3>Operations managers</h3><p>Who own report turnaround times and the client relationship.</p>
+      </div>
+      <div class="aud-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8z"/></svg>
+        <h3>Field service leads</h3><p>Coordinating techs across multiple sites and shifts.</p>
+      </div>
+      <div class="aud-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+        <h3>QA / QC leads</h3><p>Who need consistent, defensible inspection records.</p>
+      </div>
+      <div class="aud-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+        <h3>Owners</h3><p>Of teams ready to move off spreadsheets for good.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>Engineers who built this for the field first.</h2>
+      <p>We're Daniel and Marco, engineers who spent years building field-inspection and reporting tools for asset-maintenance teams.</p>
+      <p>We kept seeing the same gap: skilled crews doing great work on-site, then losing hours rebuilding it into reports by hand. Techtite is the system we wished those teams had — focused entirely on solar O&amp;M.</p>
+    </div>
+    <div class="founders reveal">
+      <div class="founder"><div class="avatar">D</div><div><div class="f-name">Daniel</div><div class="f-role">Co-founder · Product &amp; engineering</div></div></div>
+      <div class="founder"><div class="avatar" style="background:var(--solar-deep);">M</div><div><div class="f-name">Marco</div><div class="f-role">Co-founder · Engineering</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <svg class="contact-watermark" viewBox="107.8 32.4 288.3 407.1" fill="none" aria-hidden="true">
+    <g transform="translate(0,500) scale(0.1,-0.1)" fill="currentColor"><path d="M2327 4670 c-16 -5 -43 -20 -62 -34 -31 -24 -690 -683 -769 -770 -78
+-85 -87 -113 -226 -728 -5 -24 -16 -72 -24 -108 -8 -36 -29 -128 -47 -205 -17
+-77 -37 -167 -45 -200 -17 -76 -28 -159 -55 -420 -29 -286 -29 -320 2 -372 21
+-37 303 -293 799 -727 63 -55 117 -103 120 -106 3 -3 72 -64 154 -135 82 -72
+176 -154 209 -183 70 -61 139 -87 198 -73 20 5 113 61 208 127 94 66 262 181
+373 256 110 76 210 151 222 167 11 16 122 149 246 296 278 331 278 331 290
+374 9 34 23 188 37 407 7 115 20 33 -147 884 l-72 365 -116 225 c-64 124 -139
+268 -166 320 -57 110 -87 138 -241 219 -55 30 -131 70 -170 91 -38 21 -144 76
+-235 123 -432 223 -432 223 -483 207z m307 -199 c138 -71 296 -153 351 -183
+55 -29 144 -76 198 -103 53 -27 97 -54 97 -59 0 -5 -48 -120 -106 -257 -100
+-235 -107 -247 -127 -239 -25 10 -444 162 -622 225 -66 24 -134 49 -151 56
+l-31 14 28 175 c35 211 79 458 85 483 3 9 10 17 16 17 6 0 124 -58 262 -129z
+m-376 -83 c-15 -90 -40 -233 -54 -318 l-25 -155 -102 -103 -102 -103 -55 6
+c-30 4 -104 15 -165 25 -60 10 -136 22 -167 25 -32 4 -58 12 -58 18 0 6 80 92
+177 191 325 331 570 576 575 576 3 0 -8 -73 -24 -162z m1146 -421 c170 -323
+235 -451 231 -456 -4 -3 -452 82 -492 94 -12 4 6 58 57 170 10 22 38 87 63
+145 61 142 69 160 76 160 3 0 33 -51 65 -113z m-1034 -157 c63 -23 126 -45
+140 -50 14 -4 63 -23 110 -40 47 -18 158 -57 247 -88 90 -32 163 -60 163 -65
+0 -4 -19 -31 -42 -60 l-43 -54 -130 -6 c-71 -3 -213 -13 -315 -21 -102 -9
+-252 -20 -335 -26 -82 -6 -167 -12 -187 -14 -21 -2 -38 -2 -38 1 0 3 14 57 30
+120 17 62 30 121 30 131 0 9 48 63 107 120 79 75 113 102 128 99 11 -3 72 -23
+135 -47z m-627 -131 c65 -10 131 -19 145 -19 54 0 55 -8 26 -126 -15 -60 -30
+-113 -34 -117 -6 -7 -126 96 -274 235 l-61 57 40 -5 c22 -3 93 -14 158 -25z
+m-103 -139 c211 -194 220 -203 220 -218 0 -8 -51 -222 -114 -476 -63 -253
+-122 -494 -132 -534 -9 -40 -20 -71 -25 -70 -9 3 -215 204 -302 294 l-57 60
+10 49 c5 28 27 127 49 220 21 94 72 317 112 497 73 324 74 327 94 309 11 -9
+76 -68 145 -131z m1715 -39 c77 -16 179 -37 226 -46 l86 -18 28 -141 c15 -77
+31 -157 35 -176 5 -19 23 -109 40 -200 17 -91 35 -183 40 -205 8 -33 22 -110
+55 -295 4 -22 -8 -35 -103 -106 -59 -45 -130 -100 -158 -123 l-51 -41 -31 74
+c-17 41 -41 109 -52 153 -20 75 -111 396 -130 458 -5 17 -18 59 -28 95 -11 36
+-28 97 -40 135 -11 39 -46 156 -77 260 -31 105 -58 196 -61 204 -5 16 17 14
+221 -28z m-210 -218 c37 -126 74 -248 81 -273 65 -225 103 -364 100 -367 -3
+-3 -50 95 -186 392 -48 105 -104 225 -124 268 -20 42 -36 82 -36 88 0 6 15 30
+32 53 47 59 52 65 58 66 3 0 37 -102 75 -227z m-306 44 c-37 -34 -147 -136
+-245 -227 -99 -90 -181 -167 -184 -170 -3 -3 -59 -54 -125 -115 -66 -60 -142
+-131 -170 -156 -27 -25 -72 -66 -100 -90 -27 -24 -52 -46 -55 -49 -29 -32
+-282 -241 -286 -237 -3 3 -1 21 4 39 6 18 63 250 128 515 l118 482 61 5 c33 2
+125 10 205 16 201 14 389 30 495 39 50 5 119 9 155 9 l65 1 -66 -62z m241
+-307 c21 -47 59 -130 85 -185 25 -55 54 -116 62 -135 15 -33 42 -89 179 -377
+30 -65 65 -140 76 -166 l21 -48 -39 -42 c-21 -22 -86 -90 -144 -150 l-105
+-108 -215 51 c-118 28 -253 60 -300 71 -106 25 -729 178 -752 185 -15 5 -15 9
+3 62 27 76 85 269 94 308 6 33 20 47 200 209 55 50 107 97 115 105 30 30 370
+343 545 503 l30 27 53 -112 c30 -62 71 -151 92 -198z m-1528 -851 c-11 -10
+-393 -249 -398 -249 -3 0 -2 21 0 48 3 26 10 90 16 142 25 239 29 279 35 344
+l7 69 174 -174 c95 -95 170 -176 166 -180z m398 209 c-54 -183 -75 -238 -93
+-238 -14 0 -119 25 -181 43 -8 3 279 257 289 257 2 0 -5 -28 -15 -62z m1921
+-228 c-6 -65 -11 -145 -11 -177 0 -61 -8 -103 -19 -103 -3 0 -62 53 -130 118
+l-123 117 73 55 c40 30 104 79 143 108 l71 54 3 -27 c2 -15 -1 -80 -7 -145z
+m-2187 -72 c29 -29 146 -163 262 -298 116 -135 249 -289 295 -343 77 -88 86
+-103 98 -160 12 -60 101 -435 121 -508 6 -20 10 -39 10 -43 0 -10 -31 9 -60
+36 -14 13 -79 70 -145 128 -66 58 -122 107 -125 110 -3 3 -43 39 -90 79 -171
+149 -362 317 -505 446 -44 39 -120 107 -170 151 -49 43 -114 102 -144 130
+l-54 52 84 54 c46 30 116 74 154 98 39 24 97 60 130 81 33 22 66 39 74 39 8 0
+37 -24 65 -52z m366 -52 c497 -122 635 -155 810 -196 96 -22 206 -48 243 -57
+l69 -16 -95 -96 c-51 -53 -109 -113 -128 -134 l-34 -37 -250 -45 c-309 -54
+-299 -53 -316 -35 -56 61 -165 185 -289 330 -123 146 -223 261 -262 304 -39
+43 -47 58 -25 51 6 -2 131 -33 277 -69z m1557 -28 c32 -28 93 -84 135 -123
+l77 -72 -46 -54 c-26 -30 -134 -159 -240 -287 l-194 -232 -57 36 c-31 21 -77
+49 -102 64 -96 57 -201 129 -199 137 2 13 550 583 560 583 5 0 35 -23 66 -52z
+m-745 -595 c-8 -21 -323 -646 -327 -651 -3 -3 -16 36 -35 108 -9 32 -71 291
+-100 418 -7 29 -11 54 -9 56 2 2 105 20 229 41 124 20 227 39 229 41 11 11 20
+2 13 -13z m199 -69 c208 -132 229 -146 229 -153 0 -3 -70 -53 -156 -111 -85
+-58 -212 -145 -282 -194 -259 -181 -275 -191 -267 -164 4 12 17 41 30 63 12
+22 88 172 169 333 81 160 152 292 160 292 7 0 59 -30 117 -66z"/></g>
+  </svg>
+  <div class="wrap contact-grid">
+    <div class="contact-left reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Want to see it on your own inspections?</h2>
+      <p>Tell us a bit about your team and we'll set up a short call. We run paid pilots with a results guarantee — if it doesn't work for your team, you don't pay.</p>
+      <a href="mailto:hello@techtitesolutions.com" class="contact-email">hello@techtitesolutions.com</a>
+    </div>
+    <div class="reveal">
+      <!-- Paste your Formspree form ID in the action URL (https://formspree.io/f/XXXXXXXX) -->
+      <form class="form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="_subject" value="New Techtite enquiry from the website">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+        <div class="form-row">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" placeholder="Company name"></div>
+        </div>
+        <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" name="message" rows="4" placeholder="A line or two about your team and your current reporting setup."></textarea></div>
+        <button type="submit" class="btn btn-solar">Request a call</button>
+        <p class="form-note" id="formNote">We reply within one business day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brand">
+        <svg class="crystal" viewBox="107.8 32.4 288.3 407.1" fill="none" aria-hidden="true">
+          <g transform="translate(0,500) scale(0.1,-0.1)" fill="currentColor"><path d="M2327 4670 c-16 -5 -43 -20 -62 -34 -31 -24 -690 -683 -769 -770 -78
+-85 -87 -113 -226 -728 -5 -24 -16 -72 -24 -108 -8 -36 -29 -128 -47 -205 -17
+-77 -37 -167 -45 -200 -17 -76 -28 -159 -55 -420 -29 -286 -29 -320 2 -372 21
+-37 303 -293 799 -727 63 -55 117 -103 120 -106 3 -3 72 -64 154 -135 82 -72
+176 -154 209 -183 70 -61 139 -87 198 -73 20 5 113 61 208 127 94 66 262 181
+373 256 110 76 210 151 222 167 11 16 122 149 246 296 278 331 278 331 290
+374 9 34 23 188 37 407 7 115 20 33 -147 884 l-72 365 -116 225 c-64 124 -139
+268 -166 320 -57 110 -87 138 -241 219 -55 30 -131 70 -170 91 -38 21 -144 76
+-235 123 -432 223 -432 223 -483 207z m307 -199 c138 -71 296 -153 351 -183
+55 -29 144 -76 198 -103 53 -27 97 -54 97 -59 0 -5 -48 -120 -106 -257 -100
+-235 -107 -247 -127 -239 -25 10 -444 162 -622 225 -66 24 -134 49 -151 56
+l-31 14 28 175 c35 211 79 458 85 483 3 9 10 17 16 17 6 0 124 -58 262 -129z
+m-376 -83 c-15 -90 -40 -233 -54 -318 l-25 -155 -102 -103 -102 -103 -55 6
+c-30 4 -104 15 -165 25 -60 10 -136 22 -167 25 -32 4 -58 12 -58 18 0 6 80 92
+177 191 325 331 570 576 575 576 3 0 -8 -73 -24 -162z m1146 -421 c170 -323
+235 -451 231 -456 -4 -3 -452 82 -492 94 -12 4 6 58 57 170 10 22 38 87 63
+145 61 142 69 160 76 160 3 0 33 -51 65 -113z m-1034 -157 c63 -23 126 -45
+140 -50 14 -4 63 -23 110 -40 47 -18 158 -57 247 -88 90 -32 163 -60 163 -65
+0 -4 -19 -31 -42 -60 l-43 -54 -130 -6 c-71 -3 -213 -13 -315 -21 -102 -9
+-252 -20 -335 -26 -82 -6 -167 -12 -187 -14 -21 -2 -38 -2 -38 1 0 3 14 57 30
+120 17 62 30 121 30 131 0 9 48 63 107 120 79 75 113 102 128 99 11 -3 72 -23
+135 -47z m-627 -131 c65 -10 131 -19 145 -19 54 0 55 -8 26 -126 -15 -60 -30
+-113 -34 -117 -6 -7 -126 96 -274 235 l-61 57 40 -5 c22 -3 93 -14 158 -25z
+m-103 -139 c211 -194 220 -203 220 -218 0 -8 -51 -222 -114 -476 -63 -253
+-122 -494 -132 -534 -9 -40 -20 -71 -25 -70 -9 3 -215 204 -302 294 l-57 60
+10 49 c5 28 27 127 49 220 21 94 72 317 112 497 73 324 74 327 94 309 11 -9
+76 -68 145 -131z m1715 -39 c77 -16 179 -37 226 -46 l86 -18 28 -141 c15 -77
+31 -157 35 -176 5 -19 23 -109 40 -200 17 -91 35 -183 40 -205 8 -33 22 -110
+55 -295 4 -22 -8 -35 -103 -106 -59 -45 -130 -100 -158 -123 l-51 -41 -31 74
+c-17 41 -41 109 -52 153 -20 75 -111 396 -130 458 -5 17 -18 59 -28 95 -11 36
+-28 97 -40 135 -11 39 -46 156 -77 260 -31 105 -58 196 -61 204 -5 16 17 14
+221 -28z m-210 -218 c37 -126 74 -248 81 -273 65 -225 103 -364 100 -367 -3
+-3 -50 95 -186 392 -48 105 -104 225 -124 268 -20 42 -36 82 -36 88 0 6 15 30
+32 53 47 59 52 65 58 66 3 0 37 -102 75 -227z m-306 44 c-37 -34 -147 -136
+-245 -227 -99 -90 -181 -167 -184 -170 -3 -3 -59 -54 -125 -115 -66 -60 -142
+-131 -170 -156 -27 -25 -72 -66 -100 -90 -27 -24 -52 -46 -55 -49 -29 -32
+-282 -241 -286 -237 -3 3 -1 21 4 39 6 18 63 250 128 515 l118 482 61 5 c33 2
+125 10 205 16 201 14 389 30 495 39 50 5 119 9 155 9 l65 1 -66 -62z m241
+-307 c21 -47 59 -130 85 -185 25 -55 54 -116 62 -135 15 -33 42 -89 179 -377
+30 -65 65 -140 76 -166 l21 -48 -39 -42 c-21 -22 -86 -90 -144 -150 l-105
+-108 -215 51 c-118 28 -253 60 -300 71 -106 25 -729 178 -752 185 -15 5 -15 9
+3 62 27 76 85 269 94 308 6 33 20 47 200 209 55 50 107 97 115 105 30 30 370
+343 545 503 l30 27 53 -112 c30 -62 71 -151 92 -198z m-1528 -851 c-11 -10
+-393 -249 -398 -249 -3 0 -2 21 0 48 3 26 10 90 16 142 25 239 29 279 35 344
+l7 69 174 -174 c95 -95 170 -176 166 -180z m398 209 c-54 -183 -75 -238 -93
+-238 -14 0 -119 25 -181 43 -8 3 279 257 289 257 2 0 -5 -28 -15 -62z m1921
+-228 c-6 -65 -11 -145 -11 -177 0 -61 -8 -103 -19 -103 -3 0 -62 53 -130 118
+l-123 117 73 55 c40 30 104 79 143 108 l71 54 3 -27 c2 -15 -1 -80 -7 -145z
+m-2187 -72 c29 -29 146 -163 262 -298 116 -135 249 -289 295 -343 77 -88 86
+-103 98 -160 12 -60 101 -435 121 -508 6 -20 10 -39 10 -43 0 -10 -31 9 -60
+36 -14 13 -79 70 -145 128 -66 58 -122 107 -125 110 -3 3 -43 39 -90 79 -171
+149 -362 317 -505 446 -44 39 -120 107 -170 151 -49 43 -114 102 -144 130
+l-54 52 84 54 c46 30 116 74 154 98 39 24 97 60 130 81 33 22 66 39 74 39 8 0
+37 -24 65 -52z m366 -52 c497 -122 635 -155 810 -196 96 -22 206 -48 243 -57
+l69 -16 -95 -96 c-51 -53 -109 -113 -128 -134 l-34 -37 -250 -45 c-309 -54
+-299 -53 -316 -35 -56 61 -165 185 -289 330 -123 146 -223 261 -262 304 -39
+43 -47 58 -25 51 6 -2 131 -33 277 -69z m1557 -28 c32 -28 93 -84 135 -123
+l77 -72 -46 -54 c-26 -30 -134 -159 -240 -287 l-194 -232 -57 36 c-31 21 -77
+49 -102 64 -96 57 -201 129 -199 137 2 13 550 583 560 583 5 0 35 -23 66 -52z
+m-745 -595 c-8 -21 -323 -646 -327 -651 -3 -3 -16 36 -35 108 -9 32 -71 291
+-100 418 -7 29 -11 54 -9 56 2 2 105 20 229 41 124 20 227 39 229 41 11 11 20
+2 13 -13z m199 -69 c208 -132 229 -146 229 -153 0 -3 -70 -53 -156 -111 -85
+-58 -212 -145 -282 -194 -259 -181 -275 -191 -267 -164 4 12 17 41 30 63 12
+22 88 172 169 333 81 160 152 292 160 292 7 0 59 -30 117 -66z"/></g>
+        </svg>
+        <div class="wordmark"><span class="name">TECHTITE</span><span class="sub">SOLUTIONS</span></div>
+      </div>
+      <a href="#contact" class="btn btn-light">Book a discovery call</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Techtite Solutions. All rights reserved.</span>
+      <span><a href="#">Privacy</a> · Solar O&amp;M inspection reporting · Americas</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+
+<script>
+  // Submit the contact form via Formspree without leaving the page
+  (function(){
+    var form = document.getElementById('contactForm');
+    var note = document.getElementById('formNote');
+    if(!form) return;
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      if(form.action.indexOf('YOUR_FORM_ID') !== -1){
+        note.textContent = 'Form not configured yet — add your Formspree ID to the action URL.';
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…'; note.textContent = '';
+      try{
+        var res = await fetch(form.action, {
+          method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}
+        });
+        if(res.ok){
+          form.reset(); note.textContent = 'Thanks — we got it. We\'ll be in touch within one business day.';
+        }else{
+          note.textContent = 'Something went wrong. Email us directly at hello@techtitesolutions.com.';
+        }
+      }catch(err){
+        note.textContent = 'Network error. Email us directly at hello@techtitesolutions.com.';
+      }finally{
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  })();
+</script>
+</body>
+</html>
